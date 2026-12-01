@@ -16,7 +16,7 @@ builder.Services.AddHttpClient<ICountriesService, CountriesService>(client =>
     client.BaseAddress = new Uri(builder.Configuration["BackendUrl"] ?? "http://localhost:5176");
 });
 
-builder.Services.AddHttpClient<IRecordsService, RecordsService>(client =>
+builder.Services.AddHttpClient<IResourcesService, ResourcesService>(client =>
 {
     client.BaseAddress = new Uri(builder.Configuration["BackendUrl"] ?? "http://localhost:5176");
 });

@@ -20,8 +20,6 @@ public static class StateEndpoints
     private static async Task<IResult> GetAllStates(OpenRecordsContext context)
     {
         var stateDtos = await context.States
-            .Include(c => c.Country)
-            .Include(c => c.Counties)
             .Select(c => new StateDto(c))
             .ToListAsync();
         
@@ -31,8 +29,6 @@ public static class StateEndpoints
     private static async Task<IResult> GetStateById(int id, OpenRecordsContext context)
     {
         return await context.States
-                .Include(s => s.Country)
-                .Include(s => s.Counties)
                 .FirstOrDefaultAsync(s => s.Id == id)
             is { } state
             ? TypedResults.Ok(new StateDto(state))
@@ -45,7 +41,6 @@ public static class StateEndpoints
         State newState = new()
         {
             Name = stateInformation.Name,
-            CountryId = stateInformation.CountryId
         };
         
         context.States.Add(newState);
@@ -71,12 +66,10 @@ public static class StateEndpoints
     static async Task<IResult> PatchState(int id, StateDto stateUpdates, OpenRecordsContext context)
     {
         var state = await context.States.FindAsync(id);
-        var country = await context.Countries.FindAsync(stateUpdates.CountryId);
     
         if (state is null) return TypedResults.NotFound();
 
         if (stateUpdates.Name is not null) state.Name = stateUpdates.Name;
-        if (country is not null) state.Country = country;
     
         state.ModifiedOn = DateTime.UtcNow;
 

@@ -23,6 +23,7 @@ public static class ResourceEndpoints
             .Include(resource => resource.County)
             .Include(resource => resource.State)
             .Include(resource => resource.Country)
+            .Include(resource => resource.ResourceType)
             .Select(r => new ResourceDto(r))
             .ToListAsync();
         return TypedResults.Ok(resourceDtos);
@@ -34,6 +35,7 @@ public static class ResourceEndpoints
                 .Include(r => r.County)
                 .Include(r => r.State)
                 .Include(r => r.Country)
+                .Include(r => r.ResourceType)
                 .FirstOrDefaultAsync(r => r.Id == id)
             is { } resource
             ? TypedResults.Ok(new ResourceDto(resource))
@@ -71,6 +73,16 @@ public static class ResourceEndpoints
         {
             country = null;
         }
+        
+        ResourceType? resourceType;
+        if (resourceInformation.ResourceTypeId is not null)
+        {
+            resourceType = await context.ResourceTypes.FindAsync(resourceInformation.ResourceTypeId);
+        }
+        else
+        {
+            resourceType = null;
+        }
 
         Resource resource = new()
         {
@@ -78,7 +90,7 @@ public static class ResourceEndpoints
             Description = resourceInformation.Description,
             Url = resourceInformation.Url,
             Notes = resourceInformation.Notes,
-            Type = resourceInformation.Type,
+            ResourceType = resourceType,
             State = state,
             County = county,
             Country = country
@@ -108,11 +120,11 @@ public static class ResourceEndpoints
         var country = await context.Countries.FindAsync(resourceUpdates.CountryId);
         var state = await context.States.FindAsync(resourceUpdates.StateId);
         var county = await context.Counties.FindAsync(resourceUpdates.CountyId);
+        var resourceType = await context.ResourceTypes.FindAsync(resourceUpdates.ResourceTypeId);
     
         if (resource is null) return TypedResults.NotFound();
 
         if (resourceUpdates.Name is not null) resource.Name = resourceUpdates.Name;
-        if (resourceUpdates.Type is not null) resource.Type = resourceUpdates.Type;
         if (resourceUpdates.Description is not null) resource.Description = resourceUpdates.Description;
         if (resourceUpdates.Url is not null) resource.Url = resourceUpdates.Url;
         if (resourceUpdates.Notes  is not null) resource.Notes = resourceUpdates.Notes;
@@ -120,6 +132,7 @@ public static class ResourceEndpoints
         if (country is not null) resource.Country = country;
         if (state is not null) resource.State = state;
         if (county is not null) resource.County = county;
+        if (resourceType is not null) resource.ResourceType = resourceType;
     
         resource.ModifiedOn = DateTime.UtcNow;
 

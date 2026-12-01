@@ -6,7 +6,8 @@ namespace Shared.Dtos;
 public class ResourceDto
 {
     public string? Name { get; set; }
-    public ResourceType? Type { get; set; }
+    public string ResourceType { get; set; }
+    public int? ResourceTypeId { get; set; }
     public string? Description { get; set; }
     public string? Url { get; set; }
     public string? Notes { get; set; }
@@ -16,11 +17,13 @@ public class ResourceDto
     public string? StateName { get; set; }
     public int? CountryId { get; set; }
     public string? CountryName { get; set; }
+    public DateTime? CreatedOn { get; set; }
+    public DateTime? ModifiedOn { get; set; }
     public ResourceDto() { }
     public ResourceDto(Resource resource)
     {
-        (Name, Type, Description, Url, Notes) =
-            (resource.Name, resource.Type, resource.Description, resource.Url, resource.Notes);
+        (Name, Description, Url, Notes, CreatedOn, ModifiedOn) =
+            (resource.Name, resource.Description, resource.Url, resource.Notes, resource.CreatedOn, resource.ModifiedOn);
         
         if (resource.Country != null)
         {
@@ -38,6 +41,12 @@ public class ResourceDto
         {
             StateName = resource.State.Name;
             StateId = resource.State.Id;
+        }
+        
+        if (resource.ResourceType != null)
+        {
+            ResourceType = resource.ResourceType.Name;
+            ResourceTypeId = resource.ResourceType.Id;
         }
     }
 }

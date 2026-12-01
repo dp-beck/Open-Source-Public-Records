@@ -9,10 +9,12 @@ public class Resource
     [MaxLength(500)]
     [Required]
     public string Name { get; set; } = string.Empty;
-    public ResourceType? Type { get; set; }
+    public ResourceType? ResourceType { get; set; }
+    public int? ResourceTypeId { get; set; }
     [MaxLength(1000)]
     public string? Description { get; set; } 
     [MaxLength(500)]
+    [Url]
     public string? Url { get; set; } 
     [MaxLength(1000)]
     public string? Notes { get; set; } 

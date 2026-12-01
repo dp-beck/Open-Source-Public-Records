@@ -10,10 +10,6 @@ public class State
     [MaxLength(500)]
     [Required]
     public string Name { get; set; } = string.Empty;
-    public ICollection<County> Counties { get; } = new List<County>();
-    public ICollection<Resource> Resources { get; } = new List<Resource>();
-    public int CountryId { get; set; }
-    public Country? Country { get; set; }
     public DateTime? CreatedOn { get; set; }
     public DateTime? ModifiedOn { get; set; }
 }

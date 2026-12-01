@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Components;
+using Microsoft.JSInterop;
 using MudBlazor;
 using Shared.Dtos;
 using WebClient.Services;
@@ -7,18 +8,20 @@ namespace WebClient.Pages
 {
     public partial class Home()
     {
-        private IEnumerable<RecordDto>? Records;
+        private IEnumerable<ResourceDto>? Resources;
         private bool _isLoading = true;
         private bool _enableHeaderToggle = true;
         private string? _searchString;
         
         [Inject]
-        public IRecordsService? RecordsService { get; set; }
+        public IResourcesService? ResourcesService { get; set; }
         [Inject]
         public NavigationManager? NavigationManager { get; set; }
+        [Inject]
+        public IJSRuntime? Js { get; set; }
         
         // quick filter - filter globally across multiple columns with the same input
-        private Func<RecordDto, bool> _quickFilter => x =>
+        private Func<ResourceDto, bool> _quickFilter => x =>
         {
             if (string.IsNullOrWhiteSpace(_searchString))
                 return true;
@@ -26,16 +29,16 @@ namespace WebClient.Pages
             if (x.Name.Contains(_searchString, StringComparison.OrdinalIgnoreCase))
                 return true;
             
-            if (x.Country.Contains(_searchString, StringComparison.OrdinalIgnoreCase))
+            if (x.CountryName.Contains(_searchString, StringComparison.OrdinalIgnoreCase))
                 return true;
             
-            if (x.State.Contains(_searchString, StringComparison.OrdinalIgnoreCase))
+            if (x.StateName.Contains(_searchString, StringComparison.OrdinalIgnoreCase))
                 return true;
             
-            if (x.County.Contains(_searchString, StringComparison.OrdinalIgnoreCase))
+            if (x.CountyName.Contains(_searchString, StringComparison.OrdinalIgnoreCase))
                 return true;
             
-             if (x.RecordType.Contains(_searchString, StringComparison.OrdinalIgnoreCase))
+             if (x.ResourceType.Contains(_searchString, StringComparison.OrdinalIgnoreCase))
                  return true;
              
             return false;
@@ -43,13 +46,13 @@ namespace WebClient.Pages
         
         protected override async Task OnInitializedAsync()
         {
-            Records = await RecordsService.GetAllRecords();
+            Resources = await ResourcesService.GetAllResourcesAsync();
             _isLoading = false;
         }
 
-        private void OnRowClickAsync(DataGridRowClickEventArgs<RecordDto> args)
+        private void OnRowClickAsync(DataGridRowClickEventArgs<ResourceDto> args)
         {
-            NavigationManager.NavigateTo("https://www.google.com");
+            Js.InvokeVoidAsync("window.open", args.Item.Url);
         }
     }
 }

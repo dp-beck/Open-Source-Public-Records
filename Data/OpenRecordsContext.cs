@@ -9,7 +9,7 @@ public class OpenRecordsContext(DbContextOptions<OpenRecordsContext> options) : 
     public DbSet<State> States { get; set; }
     public DbSet<County> Counties { get; set; }
     public DbSet<Resource> Resources { get; set; }
-    public DbSet<Record> Records { get; set; }
+    public DbSet<ResourceType> ResourceTypes { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -29,26 +29,8 @@ public class OpenRecordsContext(DbContextOptions<OpenRecordsContext> options) : 
             .Property(c => c.CreatedOn)
             .HasDefaultValueSql("GETDATE()"); 
         
-        modelBuilder.Entity<Record>()
+        modelBuilder.Entity<ResourceType>()
             .Property(c => c.CreatedOn)
             .HasDefaultValueSql("GETDATE()"); 
-        
-        modelBuilder.Entity<Resource>()
-            .HasOne(r => r.Country)
-            .WithMany(c => c.Resources)
-            .HasForeignKey(r => r.CountryId)
-            .OnDelete(DeleteBehavior.NoAction);
-        
-        modelBuilder.Entity<Resource>()
-            .HasOne(r => r.State)
-            .WithMany(s => s.Resources)
-            .HasForeignKey(r => r.StateId)
-            .OnDelete(DeleteBehavior.NoAction);
-        
-        modelBuilder.Entity<Resource>()
-            .HasOne(r => r.County)
-            .WithMany(c => c.Resources)
-            .HasForeignKey(r => r.CountyId)
-            .OnDelete(DeleteBehavior.NoAction);
     }
 }

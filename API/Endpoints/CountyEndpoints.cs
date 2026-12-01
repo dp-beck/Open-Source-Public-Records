@@ -20,7 +20,6 @@ public static class CountyEndpoints
     private static async Task<IResult> GetAllCounties(OpenRecordsContext context)
     {
         var countyDtos = await context.Counties
-            .Include(x => x.State)
             .Select(x => new CountyDto(x))
             .ToListAsync();
         
@@ -29,7 +28,7 @@ public static class CountyEndpoints
     
     private static async Task<IResult> GetCountyById(int id, OpenRecordsContext context)
     {
-        return await context.Counties.Include(x => x.State).FirstOrDefaultAsync(c => c.Id == id)
+        return await context.Counties.FirstOrDefaultAsync(c => c.Id == id)
             is { } county
             ? TypedResults.Ok(new CountyDto(county))
             : TypedResults.NotFound();
@@ -41,7 +40,6 @@ public static class CountyEndpoints
         {
             Name = countyInformation.Name ?? throw new InvalidOperationException("County name not provided."),
             FederalCourtDistrictName = countyInformation.FederalCourtDistrictName,
-            StateId = countyInformation.StateId,
         };
         
         context.Counties.Add(newCounty);
@@ -65,13 +63,11 @@ public static class CountyEndpoints
     private static async Task<IResult> PatchCounty(int id, CountyDto countyUpdates, OpenRecordsContext context)
     {
         var county = await context.Counties.FindAsync(id);
-        var state = await context.States.FindAsync(countyUpdates.StateId);
     
         if (county is null) return TypedResults.NotFound();
 
         if (countyUpdates.Name is not null) county.Name = countyUpdates.Name;
         if (countyUpdates.FederalCourtDistrictName is not null) county.FederalCourtDistrictName = countyUpdates.FederalCourtDistrictName;
-        if (state is not null) county.State = state;
     
         county.ModifiedOn = DateTime.UtcNow;
 

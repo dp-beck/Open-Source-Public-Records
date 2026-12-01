@@ -15,10 +15,10 @@
 else
 {
     <h2>Records</h2>
-    <MudDataGrid T="RecordDto"
+    <MudDataGrid T="ResourceDto"
                  MultiSelection="true" SortMode="SortMode.Multiple"
                  Filterable="true" QuickFilter="@_quickFilter"
-                 Hideable="true" Items="@Records"
+                 Hideable="true" Items="@Resources"
                  Hover="true" RowStyle="cursor: pointer;"
                  RowClick="OnRowClickAsync">
         
@@ -29,12 +29,12 @@ else
                           AdornmentIcon="@Icons.Material.Filled.Search" IconSize="Size.Medium" Class="mt-0"></MudTextField>
         </ToolBarContent>
         <Columns>
-            <HierarchyColumn T="RecordDto" EnableHeaderToggle="@_enableHeaderToggle" />
+            <HierarchyColumn T="ResourceDto" EnableHeaderToggle="@_enableHeaderToggle" />
             <PropertyColumn Property="x => x.Name"/>
-            <PropertyColumn Property="x => x.Country"/>
-            <PropertyColumn Property="x => x.State"/>
-            <PropertyColumn Property="x => x.County"/>
-            <PropertyColumn Property="x => x.RecordType" Title="Type"/>
+            <PropertyColumn Property="x => x.CountryName"/>
+            <PropertyColumn Property="x => x.StateName"/>
+            <PropertyColumn Property="x => x.CountyName"/>
+            <PropertyColumn Property="x => x.ResourceType" Title="Type"/>
         </Columns>
         
         <ChildRowContent>
