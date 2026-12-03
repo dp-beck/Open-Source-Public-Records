@@ -2,7 +2,7 @@
 @using Data
 @using Shared.Dtos
 
-<PageTitle>Home</PageTitle>
+<PageTitle>OpenRecords</PageTitle>
 
 <p>Welcome to OpenRecords, an online resource for information and links related to open-source corporate intelligence
     and legal research.</p>
@@ -14,7 +14,6 @@
 }
 else
 {
-    <h2>Records</h2>
     <MudDataGrid T="ResourceDto"
                  MultiSelection="true" SortMode="SortMode.Multiple"
                  Filterable="true" QuickFilter="@_quickFilter"
@@ -30,11 +29,11 @@ else
         </ToolBarContent>
         <Columns>
             <HierarchyColumn T="ResourceDto" EnableHeaderToggle="@_enableHeaderToggle" />
-            <PropertyColumn Property="x => x.Name"/>
-            <PropertyColumn Property="x => x.CountryName"/>
-            <PropertyColumn Property="x => x.StateName"/>
-            <PropertyColumn Property="x => x.CountyName"/>
             <PropertyColumn Property="x => x.ResourceType" Title="Type"/>
+            <PropertyColumn Property="x => x.Name" Title="Source"/>
+            <PropertyColumn Property="x => x.CountryName" Title="Country"/>
+            <PropertyColumn Property="x => x.StateName" Title="State"/>
+            <PropertyColumn Property="x => x.CountyName" Title="County"/>
         </Columns>
         
         <ChildRowContent>

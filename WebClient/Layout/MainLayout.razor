@@ -13,7 +13,36 @@
     <MudAppBar>
         <MudText Typo="Typo.h5" Class="ml-3">OpenRecords</MudText>
         <MudSpacer />
-        <MudIconButton Icon="@Icons.Material.Filled.MoreVert" Color="Color.Inherit" Edge="Edge.End" />
+        <MudMenu Dense
+                 Variant="Variant.Text"
+                 Size="Size.Medium"
+                 Color="Color.Inherit"
+                 Icon="@Icons.Material.TwoTone.MoreVert">
+            
+                <MudMenuItem Href="/"
+                             ForceLoad
+                             Icon="@Icons.Material.TwoTone.Home"
+                             IconColor="Color.Primary"
+                             Label="Home" />
+                
+                <MudMenuItem Href="/about"
+                         ForceLoad
+                         Icon="@Icons.Material.TwoTone.Info"
+                         IconColor="Color.Primary"
+                         Label="About" />
+
+                <MudMenuItem Href="/submit"
+                             ForceLoad
+                             Icon="@Icons.Material.TwoTone.Email"
+                             IconColor="Color.Primary"
+                             Label="Submit Resource" />
+                
+                
+                <MudMenuItem Icon="@Icons.Material.TwoTone.DarkMode"
+                             IconColor="Color.Secondary"
+                             Label="Dark Theme" />
+
+        </MudMenu>
     </MudAppBar>
     
     <MudMainContent>
